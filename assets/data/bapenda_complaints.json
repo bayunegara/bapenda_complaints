@@ -1,0 +1,291 @@
+{
+  "complaints": [
+    {
+      "id": 201,
+      "ticketCode": "BPD-2026-001",
+      "title": "Nilai NJOP pada SPPT PBB-P2 tidak sesuai kondisi lahan",
+      "description": "Luas bangunan pada SPPT tercatat 180 m2 padahal hasil ukur ulang adalah 120 m2.",
+      "category": "PBB-P2",
+      "status": "in_progress",
+      "priority": "high",
+      "rating": 4.2,
+      "reporter": {
+        "name": "I Putu Bayu Negara",
+        "phone": "+6281234567890",
+        "location": "Kuta Utara, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800"
+      ],
+      "createdAt": "2026-12-22T08:15:00+08:00",
+      "updatedAt": "2026-12-22T10:30:00+08:00"
+    },
+    {
+      "id": 202,
+      "ticketCode": "BPD-2026-002",
+      "title": "Validasi BPHTB tertahan lebih dari 5 hari kerja",
+      "description": "Berkas jual beli tanah sudah diunggah lengkap melalui portal tetapi status masih menunggu verifikasi.",
+      "category": "BPHTB",
+      "status": "open",
+      "priority": "high",
+      "rating": 3.5,
+      "reporter": {
+        "name": "Ni Luh Putu Sari",
+        "phone": "+6281987654321",
+        "location": "Mengwi, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-21T09:40:00+08:00",
+      "updatedAt": "2026-12-21T09:40:00+08:00"
+    },
+    {
+      "id": 203,
+      "ticketCode": "BPD-2026-003",
+      "title": "Gagal cetak kode billing di portal E-Pajak",
+      "description": "Saat menekan tombol Buat Billing untuk masa pajak Desember, muncul pesan timeout server.",
+      "category": "Sistem E-Pajak",
+      "status": "in_progress",
+      "priority": "high",
+      "rating": 3.8,
+      "reporter": {
+        "name": "I Made Adi Pranata",
+        "phone": "+6285711223344",
+        "location": "Kuta, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800"
+      ],
+      "createdAt": "2026-12-20T13:20:00+08:00",
+      "updatedAt": "2026-12-21T08:00:00+08:00"
+    },
+    {
+      "id": 204,
+      "ticketCode": "BPD-2026-004",
+      "title": "Antrean loket pelayanan PBB di Puspem terlalu lama",
+      "description": "Nomor antrean tidak bergerak selama hampir 45 menit karena hanya satu loket yang aktif.",
+      "category": "Pelayanan Loket",
+      "status": "resolved",
+      "priority": "low",
+      "rating": 4.6,
+      "reporter": {
+        "name": "Ni Komang Ayu Lestari",
+        "phone": "+6281333445566",
+        "location": "Abiansemal, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-19T10:05:00+08:00",
+      "updatedAt": "2026-12-19T16:15:00+08:00"
+    },
+    {
+      "id": 205,
+      "ticketCode": "BPD-2026-005",
+      "title": "Selisih pelaporan omzet pajak restoran bulan November",
+      "description": "Data transaksi dari tapping box tercatat lebih besar dibanding laporan manual kasir.",
+      "category": "Pajak Hotel & Restoran",
+      "status": "open",
+      "priority": "medium",
+      "rating": 3.2,
+      "reporter": {
+        "name": "I Ketut Darmawan",
+        "phone": "+6287855667788",
+        "location": "Kuta Selatan, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"
+      ],
+      "createdAt": "2026-12-18T14:50:00+08:00",
+      "updatedAt": "2026-12-18T14:50:00+08:00"
+    },
+    {
+      "id": 206,
+      "ticketCode": "BPD-2026-006",
+      "title": "Perubahan nama wajib pajak PBB belum terbarui",
+      "description": "Sudah mengajukan mutasi balik nama sejak bulan lalu namun di aplikasi masih nama pemilik lama.",
+      "category": "PBB-P2",
+      "status": "resolved",
+      "priority": "medium",
+      "rating": 4.9,
+      "reporter": {
+        "name": "I Wayan Sudira",
+        "phone": "+6281222334455",
+        "location": "Petang, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-16T09:10:00+08:00",
+      "updatedAt": "2026-12-17T15:30:00+08:00"
+    },
+    {
+      "id": 207,
+      "ticketCode": "BPD-2026-007",
+      "title": "Tapping box pajak hotel mati setelah pemadaman listrik",
+      "description": "Perangkat tidak mau terhubung kembali ke jaringan sejak listrik menyala pukul 06:00 WITA.",
+      "category": "Pajak Hotel & Restoran",
+      "status": "in_progress",
+      "priority": "high",
+      "rating": 4.0,
+      "reporter": {
+        "name": "Desak Made Putri",
+        "phone": "+6285644556677",
+        "location": "Kuta Utara, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1544197151-b926748d88cb?w=800"
+      ],
+      "createdAt": "2026-12-15T07:30:00+08:00",
+      "updatedAt": "2026-12-15T11:20:00+08:00"
+    },
+    {
+      "id": 208,
+      "ticketCode": "BPD-2026-008",
+      "title": "OTP login akun E-Pajak tidak masuk ke WhatsApp",
+      "description": "Sudah mencoba kirim ulang OTP sebanyak 3 kali tetapi tidak ada pesan masuk.",
+      "category": "Sistem E-Pajak",
+      "status": "resolved",
+      "priority": "high",
+      "rating": 4.7,
+      "reporter": {
+        "name": "I Gede Pratama",
+        "phone": "+6281999001122",
+        "location": "Mengwi, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-13T11:00:00+08:00",
+      "updatedAt": "2026-12-13T13:15:00+08:00"
+    },
+    {
+      "id": 209,
+      "ticketCode": "BPD-2026-009",
+      "title": "Permohonan penghapusan denda PBB ditolak tanpa rincian",
+      "description": "Surat penolakan tidak mencantumkan kekurangan dokumen yang perlu dilengkapi.",
+      "category": "PBB-P2",
+      "status": "rejected",
+      "priority": "low",
+      "rating": 2.6,
+      "reporter": {
+        "name": "Raka Wijaya",
+        "phone": "+6282144332211",
+        "location": "Kuta, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-11T15:45:00+08:00",
+      "updatedAt": "2026-12-12T10:00:00+08:00"
+    },
+    {
+      "id": 210,
+      "ticketCode": "BPD-2026-010",
+      "title": "Pembayaran BPHTB ganda melalui virtual account",
+      "description": "Dana terpotong dua kali di rekening bank untuk satu kode billing yang sama.",
+      "category": "BPHTB",
+      "status": "in_progress",
+      "priority": "high",
+      "rating": 3.9,
+      "reporter": {
+        "name": "Sinta Dewi",
+        "phone": "+6281355443322",
+        "location": "Kuta Selatan, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800"
+      ],
+      "createdAt": "2026-12-09T08:20:00+08:00",
+      "updatedAt": "2026-12-10T14:10:00+08:00"
+    },
+    {
+      "id": 211,
+      "ticketCode": "BPD-2026-011",
+      "title": "Petugas informasi tidak menguasai alur pengajuan online",
+      "description": "Informasi yang diberikan di loket berbeda dengan panduan yang ada di website resmi.",
+      "category": "Pelayanan Loket",
+      "status": "open",
+      "priority": "medium",
+      "rating": 3.1,
+      "reporter": {
+        "name": "Agus Santoso",
+        "phone": "+6287766554433",
+        "location": "Abiansemal, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-07T10:15:00+08:00",
+      "updatedAt": "2026-12-07T10:15:00+08:00"
+    },
+    {
+      "id": 212,
+      "ticketCode": "BPD-2026-012",
+      "title": "Bukti lunas pajak restoran tidak dapat diunduh (PDF rusak)",
+      "description": "File PDF yang diunduh dari riwayat pembayaran berukuran 0 KB dan tidak bisa dibuka.",
+      "category": "Sistem E-Pajak",
+      "status": "resolved",
+      "priority": "medium",
+      "rating": 4.8,
+      "reporter": {
+        "name": "Dian Puspita",
+        "phone": "+6285233445566",
+        "location": "Kuta Utara, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800"
+      ],
+      "createdAt": "2026-12-04T16:40:00+08:00",
+      "updatedAt": "2026-12-05T09:50:00+08:00"
+    },
+    {
+      "id": 213,
+      "ticketCode": "BPD-2026-013",
+      "title": "Pengajuan keberatan nilai BPHTB tidak memenuhi syarat",
+      "description": "Wajib pajak mengajukan keringanan tanpa melampirkan surat keterangan nilai pasar.",
+      "category": "BPHTB",
+      "status": "rejected",
+      "priority": "low",
+      "rating": 2.9,
+      "reporter": {
+        "name": "Budi Hartono",
+        "phone": "+6281877665544",
+        "location": "Mengwi, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-12-01T13:10:00+08:00",
+      "updatedAt": "2026-12-02T11:25:00+08:00"
+    },
+    {
+      "id": 214,
+      "ticketCode": "BPD-2026-014",
+      "title": "Jadwal konsultasi pajak villa belum mendapatkan balasan",
+      "description": "Formulir janji temu konsultasi sudah dikirim sejak 3 hari lalu melalui menu bantuan.",
+      "category": "Pelayanan Loket",
+      "status": "open",
+      "priority": "low",
+      "rating": 3.4,
+      "reporter": {
+        "name": "Larasati Putri",
+        "phone": "+6281299887766",
+        "location": "Kuta Selatan, Badung"
+      },
+      "images": [],
+      "createdAt": "2026-11-28T09:55:00+08:00",
+      "updatedAt": "2026-11-28T09:55:00+08:00"
+    },
+    {
+      "id": 215,
+      "ticketCode": "BPD-2026-015",
+      "title": "Pendaftaran NPWPD baru untuk usaha kafe terhenti di step 3",
+      "description": "Tombol Simpan & Lanjutkan tidak aktif meski seluruh kolom NPWP dan KTP sudah terisi.",
+      "category": "Pajak Hotel & Restoran",
+      "status": "resolved",
+      "priority": "medium",
+      "rating": 4.5,
+      "reporter": {
+        "name": "Nyoman Tri",
+        "phone": "+6287811223344",
+        "location": "Petang, Badung"
+      },
+      "images": [
+        "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800"
+      ],
+      "createdAt": "2026-11-25T15:00:00+08:00",
+      "updatedAt": "2026-11-26T14:20:00+08:00"
+    }
+  ],
+  "total": 15,
+  "skip": 0,
+  "limit": 15
+}
