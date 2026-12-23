@@ -1,32 +1,47 @@
-/// Model data pengaduan Bapenda Kabupaten Badung.
-///
-/// Semua parsing dilakukan manual (tanpa json_serializable / build_runner).
-/// Jika ada field yang hilang atau bertipe salah, [FormatException] dilempar
-/// dengan pesan yang menyebut nama field tersebut.
-library;
-
-/// Data pelapor yang mengajukan pengaduan.
-class Reporter {
-  const Reporter({
-    required this.name,
-    required this.phone,
-    required this.location,
+/// Respons utama berpola DummyJSON: daftar pengaduan beserta metadata paging.
+class ComplaintResponse {
+  const ComplaintResponse({
+    required this.complaints,
+    required this.total,
+    required this.skip,
+    required this.limit,
   });
 
-  final String name;
-  final String phone;
-  final String location;
+  final List<Complaint> complaints;
+  final int total;
+  final int skip;
+  final int limit;
 
-  factory Reporter.fromJson(Map<String, dynamic> json) {
-    return Reporter(
-      name: _requireString(json, 'name'),
-      phone: _requireString(json, 'phone'),
-      location: _requireString(json, 'location'),
+  /// Melempar [FormatException] jika `complaints` ada tetapi bukan array,
+  /// supaya berkas yang salah format tidak tampil sebagai daftar kosong.
+  factory ComplaintResponse.fromJson(Map<String, dynamic> json) {
+    final rawComplaints = json['complaints'] ?? const <dynamic>[];
+    if (rawComplaints is! List) {
+      throw const FormatException('Field "complaints" harus berupa array.');
+    }
+
+    final complaints = rawComplaints
+        .whereType<Map<String, dynamic>>()
+        .map(Complaint.fromJson)
+        .toList();
+
+    return ComplaintResponse(
+      complaints: complaints,
+      total: _asInt(json['total'], fallback: complaints.length),
+      skip: _asInt(json['skip']),
+      limit: _asInt(json['limit'], fallback: complaints.length),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'complaints': complaints.map((c) => c.toJson()).toList(),
+    'total': total,
+    'skip': skip,
+    'limit': limit,
+  };
 }
 
-/// Satu pengaduan.
+/// Satu pengaduan wajib pajak.
 class Complaint {
   const Complaint({
     required this.id,
@@ -47,133 +62,143 @@ class Complaint {
   final String ticketCode;
   final String title;
   final String description;
+
+  /// PBB-P2, BPHTB, Pajak Hotel & Restoran, Sistem E-Pajak, Pelayanan Loket.
   final String category;
 
-  /// Contoh nilai: `open`, `in_progress`, `resolved`, `rejected`.
+  /// open, in_progress, resolved, rejected.
   final String status;
 
-  /// Contoh nilai: `low`, `medium`, `high`.
+  /// low, medium, high.
   final String priority;
   final double rating;
   final Reporter reporter;
+
+  /// URL gambar; bisa kosong.
   final List<String> images;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+
+  /// Tanggal ISO-8601; string kosong jika tidak tersedia.
+  final String createdAt;
+  final String updatedAt;
 
   factory Complaint.fromJson(Map<String, dynamic> json) {
+    final reporter = json['reporter'];
+    final images = json['images'];
+
     return Complaint(
-      id: _requireInt(json, 'id'),
-      ticketCode: _requireString(json, 'ticketCode'),
-      title: _requireString(json, 'title'),
-      description: _requireString(json, 'description'),
-      category: _requireString(json, 'category'),
-      status: _requireString(json, 'status'),
-      priority: _requireString(json, 'priority'),
-      rating: _requireDouble(json, 'rating'),
-      reporter: Reporter.fromJson(_requireMap(json, 'reporter')),
-      images: _requireStringList(json, 'images'),
-      createdAt: _requireDateTime(json, 'createdAt'),
-      updatedAt: _requireDateTime(json, 'updatedAt'),
+      id: _asInt(json['id']),
+      ticketCode: _asString(json['ticketCode'], fallback: '-'),
+      title: _asString(json['title'], fallback: 'Tanpa judul'),
+      description: _asString(json['description']),
+      category: _asString(json['category'], fallback: 'Lainnya'),
+      status: _asString(json['status'], fallback: 'open'),
+      priority: _asString(json['priority'], fallback: 'medium'),
+      rating: _asDouble(json['rating']),
+      reporter: Reporter.fromJson(
+        reporter is Map<String, dynamic> ? reporter : const {},
+      ),
+      images: images is List
+          ? images.whereType<String>().where((url) => url.isNotEmpty).toList()
+          : const [],
+      createdAt: _asString(json['createdAt']),
+      updatedAt: _asString(json['updatedAt']),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'ticketCode': ticketCode,
+    'title': title,
+    'description': description,
+    'category': category,
+    'status': status,
+    'priority': priority,
+    'rating': rating,
+    'reporter': reporter.toJson(),
+    'images': images,
+    'createdAt': createdAt,
+    'updatedAt': updatedAt,
+  };
+
+  Complaint copyWith({
+    int? id,
+    String? ticketCode,
+    String? title,
+    String? description,
+    String? category,
+    String? status,
+    String? priority,
+    double? rating,
+    Reporter? reporter,
+    List<String>? images,
+    String? createdAt,
+    String? updatedAt,
+  }) {
+    return Complaint(
+      id: id ?? this.id,
+      ticketCode: ticketCode ?? this.ticketCode,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      category: category ?? this.category,
+      status: status ?? this.status,
+      priority: priority ?? this.priority,
+      rating: rating ?? this.rating,
+      reporter: reporter ?? this.reporter,
+      images: images ?? this.images,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 }
 
-/// Bentuk respons utama dari berkas JSON: daftar pengaduan beserta metadata paging.
-class ComplaintResponse {
-  const ComplaintResponse({
-    required this.complaints,
-    required this.total,
-    required this.skip,
-    required this.limit,
+/// Pelapor yang mengajukan pengaduan.
+class Reporter {
+  const Reporter({
+    required this.name,
+    required this.phone,
+    required this.location,
   });
 
-  final List<Complaint> complaints;
-  final int total;
-  final int skip;
-  final int limit;
+  final String name;
+  final String phone;
+  final String location;
 
-  factory ComplaintResponse.fromJson(Map<String, dynamic> json) {
-    final rawList = json['complaints'];
-    if (rawList is! List) {
-      throw const FormatException(
-        'Field "complaints" harus berupa daftar (array).',
-      );
-    }
+  factory Reporter.fromJson(Map<String, dynamic> json) {
+    return Reporter(
+      name: _asString(json['name'], fallback: 'Anonim'),
+      phone: _asString(json['phone'], fallback: '-'),
+      location: _asString(json['location'], fallback: '-'),
+    );
+  }
 
-    final complaints = <Complaint>[];
-    for (var i = 0; i < rawList.length; i++) {
-      final item = rawList[i];
-      if (item is! Map<String, dynamic>) {
-        throw FormatException('Item complaints[$i] harus berupa objek.');
-      }
-      complaints.add(Complaint.fromJson(item));
-    }
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'phone': phone,
+    'location': location,
+  };
 
-    return ComplaintResponse(
-      complaints: complaints,
-      total: _requireInt(json, 'total'),
-      skip: _requireInt(json, 'skip'),
-      limit: _requireInt(json, 'limit'),
+  Reporter copyWith({String? name, String? phone, String? location}) {
+    return Reporter(
+      name: name ?? this.name,
+      phone: phone ?? this.phone,
+      location: location ?? this.location,
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// Helper validasi. Setiap helper melempar FormatException jika field tidak valid.
-// ---------------------------------------------------------------------------
+// Helper defensive parsing: mengembalikan fallback, tidak pernah melempar error.
 
-String _requireString(Map<String, dynamic> json, String key) {
-  final value = json[key];
-  if (value is! String || value.trim().isEmpty) {
-    throw FormatException('Field "$key" harus berupa teks yang tidak kosong.');
-  }
-  return value;
+String _asString(Object? value, {String fallback = ''}) {
+  final text = value?.toString().trim() ?? '';
+  return text.isEmpty ? fallback : text;
 }
 
-int _requireInt(Map<String, dynamic> json, String key) {
-  final value = json[key];
-  if (value is! int) {
-    throw FormatException('Field "$key" harus berupa bilangan bulat.');
-  }
-  return value;
+double _asDouble(Object? value, {double fallback = 0}) {
+  final number = value is num ? value : num.tryParse(value?.toString() ?? '');
+  return number != null && number.isFinite ? number.toDouble() : fallback;
 }
 
-double _requireDouble(Map<String, dynamic> json, String key) {
-  final value = json[key];
-  if (value is! num) {
-    throw FormatException('Field "$key" harus berupa angka.');
-  }
-  return value.toDouble();
-}
-
-Map<String, dynamic> _requireMap(Map<String, dynamic> json, String key) {
-  final value = json[key];
-  if (value is! Map<String, dynamic>) {
-    throw FormatException('Field "$key" harus berupa objek.');
-  }
-  return value;
-}
-
-List<String> _requireStringList(Map<String, dynamic> json, String key) {
-  final value = json[key];
-  if (value is! List) {
-    throw FormatException('Field "$key" harus berupa daftar (array).');
-  }
-  final result = <String>[];
-  for (final item in value) {
-    if (item is! String) {
-      throw FormatException('Setiap elemen "$key" harus berupa teks.');
-    }
-    result.add(item);
-  }
-  return result;
-}
-
-DateTime _requireDateTime(Map<String, dynamic> json, String key) {
-  final raw = _requireString(json, key);
-  final parsed = DateTime.tryParse(raw);
-  if (parsed == null) {
-    throw FormatException('Field "$key" bukan format tanggal ISO-8601: $raw');
-  }
-  return parsed;
+int _asInt(Object? value, {int fallback = 0}) {
+  final number = value is num ? value : num.tryParse(value?.toString() ?? '');
+  return number != null && number.isFinite ? number.toInt() : fallback;
 }
