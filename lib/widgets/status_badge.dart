@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'color_badge.dart';
+
 /// Label tampilan untuk nilai status dari data.
 String complaintStatusLabel(String status) => switch (status) {
   'open' => 'Baru',
@@ -7,6 +9,15 @@ String complaintStatusLabel(String status) => switch (status) {
   'resolved' => 'Selesai',
   'rejected' => 'Ditolak',
   _ => status,
+};
+
+/// Warna aksen untuk nilai status dari data.
+MaterialColor complaintStatusColor(String status) => switch (status) {
+  'open' => Colors.blue,
+  'in_progress' => Colors.orange,
+  'resolved' => Colors.green,
+  'rejected' => Colors.red,
+  _ => Colors.grey,
 };
 
 /// Label berwarna yang menunjukkan status pengaduan.
@@ -17,25 +28,9 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final MaterialColor color = switch (status) {
-      'open' => Colors.blue,
-      'in_progress' => Colors.orange,
-      'resolved' => Colors.green,
-      'rejected' => Colors.red,
-      _ => Colors.grey,
-    };
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.shade50,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        complaintStatusLabel(status),
-        style: Theme.of(context).textTheme.labelSmall
-            ?.copyWith(color: color.shade900, fontWeight: FontWeight.w600),
-      ),
+    return ColorBadge(
+      label: complaintStatusLabel(status),
+      color: complaintStatusColor(status),
     );
   }
 }

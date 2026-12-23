@@ -4,6 +4,7 @@ import '../models/complaint.dart';
 import '../models/complaint_action_result.dart';
 import '../services/complaint_service.dart';
 import '../widgets/complaint_card.dart';
+import '../widgets/complaint_summary_dashboard.dart';
 import '../widgets/status_filter_chips.dart';
 import 'complaint_detail_page.dart';
 import 'complaint_form_page.dart';
@@ -64,6 +65,8 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
     });
     _loadComplaints();
   }
+
+  void _selectStatus(String status) => setState(() => _selectedStatus = status);
 
   void _resetFilter() {
     setState(() {
@@ -185,12 +188,20 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: ComplaintSummaryDashboard(
+            complaints: _allComplaints,
+            selectedStatus: _selectedStatus,
+            onSelected: _selectStatus,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: _buildSearchField(),
         ),
         StatusFilterChips(
           selectedStatus: _selectedStatus,
-          onSelected: (status) => setState(() => _selectedStatus = status),
+          onSelected: _selectStatus,
         ),
         const SizedBox(height: 8),
         Expanded(child: _buildList()),
