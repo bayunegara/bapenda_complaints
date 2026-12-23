@@ -73,8 +73,8 @@ void main() {
 
     for (final (label, title) in [
       ('Baru', 'Judul 1'),
-      ('In Progress', 'Judul 2'),
-      ('Resolved', 'Judul 3'),
+      ('Diproses', 'Judul 2'),
+      ('Selesai', 'Judul 3'),
     ]) {
       await tester.tap(
         find.descendant(
