@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/complaint.dart';
+import '../models/complaint_options.dart';
+import 'complaint_age.dart';
+import 'complaint_badges.dart';
 import 'complaint_image.dart';
-import 'status_badge.dart';
 
 /// Ringkasan satu pengaduan pada daftar.
 class ComplaintCard extends StatelessWidget {
@@ -19,13 +21,22 @@ class ComplaintCard extends StatelessWidget {
     );
     // Format lokasi: "Kuta Utara, Badung" -> "Kuta Utara".
     final district = complaint.reporter.location.split(',').first.trim();
+    final isUrgent = isUrgentComplaint(complaint.status, complaint.priority);
 
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
+        child: Container(
+          // Garis merah di sisi kiri untuk tiket mendesak.
+          foregroundDecoration: isUrgent
+              ? BoxDecoration(
+                  border: Border(
+                    left: BorderSide(color: Colors.red.shade700, width: 4),
+                  ),
+                )
+              : null,
           padding: const EdgeInsets.all(12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +52,13 @@ class ComplaintCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 4,
                   children: [
-                    Text(complaint.ticketCode, style: mutedStyle),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        Text(complaint.ticketCode, style: mutedStyle),
+                        ComplaintAge(createdAt: complaint.createdAt),
+                      ],
+                    ),
                     Text(
                       complaint.title,
                       maxLines: 2,
@@ -54,7 +71,7 @@ class ComplaintCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: mutedStyle,
                     ),
-                    StatusBadge(status: complaint.status),
+                    ComplaintBadges(complaint: complaint),
                   ],
                 ),
               ),

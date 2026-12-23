@@ -25,3 +25,7 @@ String complaintPriorityLabel(String priority) => switch (priority) {
   'high' => 'Tinggi',
   _ => priority,
 };
+
+/// Tiket mendesak: prioritas tinggi yang belum ditangani.
+bool isUrgentComplaint(String status, String priority) =>
+    status == 'open' && priority == 'high';

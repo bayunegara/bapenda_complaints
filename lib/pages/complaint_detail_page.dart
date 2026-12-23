@@ -4,8 +4,9 @@ import '../models/complaint.dart';
 import '../models/complaint_action_result.dart';
 import '../models/complaint_options.dart';
 import '../utils/wita_date.dart';
+import '../widgets/complaint_age.dart';
+import '../widgets/complaint_badges.dart';
 import '../widgets/complaint_image.dart';
-import '../widgets/status_badge.dart';
 import 'complaint_form_page.dart';
 
 /// Detail satu pengaduan. Hasil edit/hapus dikirim ke halaman pemanggil
@@ -79,10 +80,7 @@ class ComplaintDetailPage extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 16),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: StatusBadge(status: complaint.status),
-          ),
+          ComplaintBadges(complaint: complaint),
           const SizedBox(height: 8),
           Text(complaint.title, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
@@ -100,7 +98,11 @@ class ComplaintDetailPage extends StatelessWidget {
                 ? '${complaint.rating.toStringAsFixed(1)} / 5'
                 : 'Belum ada',
           ),
-          _InfoRow('Dibuat', formatWita(complaint.createdAt)),
+          _InfoRow(
+            'Dibuat',
+            formatWita(complaint.createdAt),
+            trailing: ComplaintAge(createdAt: complaint.createdAt),
+          ),
           _InfoRow('Diperbarui', formatWita(complaint.updatedAt)),
           const Divider(height: 32),
           Text('Pelapor', style: theme.textTheme.titleMedium),
@@ -142,10 +144,11 @@ class ComplaintDetailPage extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow(this.label, this.value);
+  const _InfoRow(this.label, this.value, {this.trailing});
 
   final String label;
   final String value;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +166,13 @@ class _InfoRow extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(child: Text(value)),
+          Expanded(
+            child: Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [Text(value), ?trailing],
+            ),
+          ),
         ],
       ),
     );
