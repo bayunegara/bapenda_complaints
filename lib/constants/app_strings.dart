@@ -61,6 +61,11 @@ abstract final class AppStrings {
   static const String noDescription = 'Tidak ada deskripsi.';
   static const String noRating = 'Belum ada';
   static const String noDate = '-';
+  static const String noPhone = '-';
+
+  // Privasi nomor telepon
+  static const String showPhoneTooltip = 'Tampilkan nomor';
+  static const String hidePhoneTooltip = 'Sembunyikan nomor';
 
   static String ratingValue(double rating) =>
       '${rating.toStringAsFixed(1)} / 5';

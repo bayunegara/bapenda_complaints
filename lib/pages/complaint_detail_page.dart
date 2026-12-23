@@ -8,6 +8,7 @@ import '../utils/wita_date.dart';
 import '../widgets/complaint_age.dart';
 import '../widgets/complaint_badges.dart';
 import '../widgets/complaint_image.dart';
+import '../widgets/masked_phone_text.dart';
 import 'complaint_form_page.dart';
 
 /// Detail satu pengaduan. Hasil edit/hapus dikirim ke halaman pemanggil
@@ -110,7 +111,13 @@ class ComplaintDetailPage extends StatelessWidget {
           Text(AppStrings.reporter, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           _InfoRow(AppStrings.name, complaint.reporter.name),
-          _InfoRow(AppStrings.phone, complaint.reporter.phone),
+          _InfoRow.custom(
+            AppStrings.phone,
+            child: MaskedPhoneText(
+              phone: complaint.reporter.phone,
+              compact: true,
+            ),
+          ),
           _InfoRow(AppStrings.location, complaint.reporter.location),
         ],
       ),
@@ -146,18 +153,26 @@ class ComplaintDetailPage extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow(this.label, this.value, {this.trailing});
+  const _InfoRow(this.label, String this.value, {this.trailing}) : child = null;
+
+  /// Baris dengan widget sendiri sebagai nilai, sejajar tengah dengan label.
+  const _InfoRow.custom(this.label, {required Widget this.child})
+    : value = null,
+      trailing = null;
 
   final String label;
-  final String value;
+  final String? value;
   final Widget? trailing;
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: child == null
+            ? CrossAxisAlignment.start
+            : CrossAxisAlignment.center,
         children: [
           SizedBox(
             width: 104,
@@ -172,7 +187,7 @@ class _InfoRow extends StatelessWidget {
             child: Wrap(
               spacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
-              children: [Text(value), ?trailing],
+              children: [child ?? Text(value ?? ''), ?trailing],
             ),
           ),
         ],
