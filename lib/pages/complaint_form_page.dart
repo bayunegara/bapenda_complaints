@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import '../models/complaint.dart';
 import '../models/complaint_action_result.dart';
 import '../models/complaint_options.dart';
@@ -136,7 +137,9 @@ class _ComplaintFormPageState extends State<ComplaintFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEdit ? 'Edit Pengaduan' : 'Buat Pengaduan'),
+        title: Text(
+          _isEdit ? AppStrings.editComplaint : AppStrings.createComplaint,
+        ),
       ),
       body: SafeArea(
         child: Form(
@@ -148,20 +151,20 @@ class _ComplaintFormPageState extends State<ComplaintFormPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 16,
               children: [
-                _buildTextField(_titleController, 'Judul'),
+                _buildTextField(_titleController, AppStrings.title),
                 _buildTextField(
                   _descriptionController,
-                  'Deskripsi',
+                  AppStrings.description,
                   maxLines: 4,
                 ),
                 _buildDropdown(
-                  label: 'Kategori',
+                  label: AppStrings.category,
                   value: _category,
                   options: complaintCategories,
                   onChanged: (value) => _category = value,
                 ),
                 _buildDropdown(
-                  label: 'Prioritas',
+                  label: AppStrings.priority,
                   value: _priority,
                   options: complaintPriorities,
                   labelOf: complaintPriorityLabel,
@@ -169,7 +172,7 @@ class _ComplaintFormPageState extends State<ComplaintFormPage> {
                 ),
                 if (_isEdit)
                   _buildDropdown(
-                    label: 'Status',
+                    label: AppStrings.status,
                     value: _status,
                     options: complaintStatuses,
                     labelOf: complaintStatusLabel,
@@ -177,22 +180,26 @@ class _ComplaintFormPageState extends State<ComplaintFormPage> {
                   ),
                 _buildTextField(
                   _nameController,
-                  'Nama pelapor',
+                  AppStrings.reporterName,
                   capitalization: TextCapitalization.words,
                 ),
                 _buildTextField(
                   _phoneController,
-                  'Telepon',
+                  AppStrings.phone,
                   keyboardType: TextInputType.phone,
                 ),
                 _buildTextField(
                   _locationController,
-                  'Lokasi kecamatan',
+                  AppStrings.district,
                   capitalization: TextCapitalization.words,
                 ),
                 FilledButton(
                   onPressed: _submit,
-                  child: Text(_isEdit ? 'Simpan Perubahan' : 'Kirim Pengaduan'),
+                  child: Text(
+                    _isEdit
+                        ? AppStrings.saveChanges
+                        : AppStrings.submitComplaint,
+                  ),
                 ),
               ],
             ),
@@ -221,7 +228,7 @@ class _ComplaintFormPageState extends State<ComplaintFormPage> {
         border: const OutlineInputBorder(),
       ),
       validator: (value) =>
-          (value ?? '').trim().isEmpty ? '$label wajib diisi' : null,
+          (value ?? '').trim().isEmpty ? AppStrings.fieldRequired(label) : null,
     );
   }
 
@@ -250,7 +257,8 @@ class _ComplaintFormPageState extends State<ComplaintFormPage> {
       onChanged: (selected) {
         if (selected != null) onChanged(selected);
       },
-      validator: (selected) => selected == null ? '$label wajib dipilih' : null,
+      validator: (selected) =>
+          selected == null ? AppStrings.choiceRequired(label) : null,
     );
   }
 }

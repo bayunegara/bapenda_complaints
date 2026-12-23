@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import '../models/complaint_options.dart';
 import 'status_badge.dart';
 
@@ -30,7 +31,9 @@ class StatusFilterChips extends StatelessWidget {
           for (final status in statuses)
             ChoiceChip(
               label: Text(
-                status == all ? 'Semua' : complaintStatusLabel(status),
+                status == all
+                    ? AppStrings.filterAll
+                    : complaintStatusLabel(status),
               ),
               selected: status == selectedStatus,
               onSelected: (_) => onSelected(status),

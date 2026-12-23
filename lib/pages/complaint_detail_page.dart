@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import '../models/complaint.dart';
 import '../models/complaint_action_result.dart';
 import '../models/complaint_options.dart';
@@ -31,21 +32,19 @@ class ComplaintDetailPage extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus pengaduan?'),
-        content: Text(
-          'Pengaduan ${complaint.ticketCode} akan dihapus dari daftar.',
-        ),
+        title: const Text(AppStrings.deleteDialogTitle),
+        content: Text(AppStrings.deleteDialogMessage(complaint.ticketCode)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Batal'),
+            child: const Text(AppStrings.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
-            child: const Text('Ya, Hapus'),
+            child: const Text(AppStrings.confirmDelete),
           ),
         ],
       ),
@@ -86,30 +85,33 @@ class ComplaintDetailPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             complaint.description.isEmpty
-                ? 'Tidak ada deskripsi.'
+                ? AppStrings.noDescription
                 : complaint.description,
           ),
           const Divider(height: 32),
-          _InfoRow('Kategori', complaint.category),
-          _InfoRow('Prioritas', complaintPriorityLabel(complaint.priority)),
+          _InfoRow(AppStrings.category, complaint.category),
           _InfoRow(
-            'Rating',
-            complaint.rating > 0
-                ? '${complaint.rating.toStringAsFixed(1)} / 5'
-                : 'Belum ada',
+            AppStrings.priority,
+            complaintPriorityLabel(complaint.priority),
           ),
           _InfoRow(
-            'Dibuat',
+            AppStrings.rating,
+            complaint.rating > 0
+                ? AppStrings.ratingValue(complaint.rating)
+                : AppStrings.noRating,
+          ),
+          _InfoRow(
+            AppStrings.createdAt,
             formatWita(complaint.createdAt),
             trailing: ComplaintAge(createdAt: complaint.createdAt),
           ),
-          _InfoRow('Diperbarui', formatWita(complaint.updatedAt)),
+          _InfoRow(AppStrings.updatedAt, formatWita(complaint.updatedAt)),
           const Divider(height: 32),
-          Text('Pelapor', style: theme.textTheme.titleMedium),
+          Text(AppStrings.reporter, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          _InfoRow('Nama', complaint.reporter.name),
-          _InfoRow('Telepon', complaint.reporter.phone),
-          _InfoRow('Lokasi', complaint.reporter.location),
+          _InfoRow(AppStrings.name, complaint.reporter.name),
+          _InfoRow(AppStrings.phone, complaint.reporter.phone),
+          _InfoRow(AppStrings.location, complaint.reporter.location),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -125,14 +127,14 @@ class ComplaintDetailPage extends StatelessWidget {
                     foregroundColor: theme.colorScheme.error,
                   ),
                   icon: const Icon(Icons.delete_outline),
-                  label: const Text('Hapus'),
+                  label: const Text(AppStrings.delete),
                 ),
               ),
               Expanded(
                 child: FilledButton.icon(
                   onPressed: () => _edit(context),
                   icon: const Icon(Icons.edit_outlined),
-                  label: const Text('Edit'),
+                  label: const Text(AppStrings.edit),
                 ),
               ),
             ],

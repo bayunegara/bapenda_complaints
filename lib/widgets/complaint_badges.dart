@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import '../models/complaint.dart';
 import '../models/complaint_options.dart';
 import 'color_badge.dart';
@@ -21,7 +22,7 @@ class ComplaintBadges extends StatelessWidget {
         PriorityBadge(priority: complaint.priority),
         if (isUrgentComplaint(complaint.status, complaint.priority))
           const ColorBadge(
-            label: 'Mendesak',
+            label: AppStrings.urgent,
             color: Colors.red,
             icon: Icons.priority_high,
             filled: true,

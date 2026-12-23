@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import '../models/complaint.dart';
 import '../models/complaint_action_result.dart';
 import '../services/complaint_service.dart';
@@ -112,24 +113,30 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
     final isHidden =
         result.type != ComplaintActionType.deleted &&
         !_filteredComplaints.any((c) => c.id == changed.id);
-    final action = switch (result.type) {
-      ComplaintActionType.created => 'berhasil dibuat',
-      ComplaintActionType.updated => 'berhasil diperbarui',
-      ComplaintActionType.deleted => 'berhasil dihapus',
+    final message = switch (result.type) {
+      ComplaintActionType.created => AppStrings.complaintCreated(
+        changed.ticketCode,
+      ),
+      ComplaintActionType.updated => AppStrings.complaintUpdated(
+        changed.ticketCode,
+      ),
+      ComplaintActionType.deleted => AppStrings.complaintDeleted(
+        changed.ticketCode,
+      ),
     };
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(
-            '${changed.ticketCode} $action'
-            '${isHidden ? ', tetapi tersembunyi oleh filter aktif.' : '.'}',
-          ),
+          content: Text(AppStrings.actionResult(message, isHidden: isHidden)),
           // Tetap tertutup otomatis walaupun punya tombol aksi.
           persist: false,
           action: isHidden
-              ? SnackBarAction(label: 'Reset Filter', onPressed: _resetFilter)
+              ? SnackBarAction(
+                  label: AppStrings.resetFilter,
+                  onPressed: _resetFilter,
+                )
               : null,
         ),
       );
@@ -157,14 +164,14 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengaduan Bapenda Badung')),
+      appBar: AppBar(title: const Text(AppStrings.appTitle)),
       body: SafeArea(child: _buildBody()),
       floatingActionButton: _isLoading || _errorMessage != null
           ? null
           : FloatingActionButton.extended(
               onPressed: _openCreateForm,
               icon: const Icon(Icons.add),
-              label: const Text('Buat Pengaduan'),
+              label: const Text(AppStrings.createComplaint),
             ),
     );
   }
@@ -178,9 +185,9 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
     if (errorMessage != null) {
       return _MessageView(
         icon: Icons.error_outline,
-        title: 'Gagal memuat data',
+        title: AppStrings.loadErrorTitle,
         message: errorMessage,
-        actionLabel: 'Coba Lagi',
+        actionLabel: AppStrings.retry,
         onAction: _retry,
       );
     }
@@ -215,12 +222,12 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
       onChanged: (_) => setState(() {}),
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
-        hintText: 'Cari tiket, judul, kategori, lokasi',
+        hintText: AppStrings.searchHint,
         prefixIcon: const Icon(Icons.search),
         suffixIcon: _searchController.text.isEmpty
             ? null
             : IconButton(
-                tooltip: 'Hapus pencarian',
+                tooltip: AppStrings.clearSearch,
                 icon: const Icon(Icons.clear),
                 onPressed: () => setState(_searchController.clear),
               ),
@@ -234,9 +241,9 @@ class _ComplaintListPageState extends State<ComplaintListPage> {
     if (complaints.isEmpty) {
       return _MessageView(
         icon: Icons.search_off,
-        title: 'Pengaduan tidak ditemukan',
-        message: 'Coba ubah kata kunci atau filter status.',
-        actionLabel: 'Reset Filter',
+        title: AppStrings.emptyTitle,
+        message: AppStrings.emptyMessage,
+        actionLabel: AppStrings.resetFilter,
         onAction: _resetFilter,
       );
     }

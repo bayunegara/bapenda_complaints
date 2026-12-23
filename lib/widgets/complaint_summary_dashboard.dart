@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import '../models/complaint.dart';
 import 'status_badge.dart';
 import 'status_filter_chips.dart';
@@ -19,10 +20,10 @@ class ComplaintSummaryDashboard extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   static const List<(String, String)> _items = [
-    (StatusFilterChips.all, 'Total Tiket'),
-    ('open', 'Baru'),
-    ('in_progress', 'Diproses'),
-    ('resolved', 'Selesai'),
+    (StatusFilterChips.all, AppStrings.totalTickets),
+    ('open', AppStrings.statusOpen),
+    ('in_progress', AppStrings.statusInProgress),
+    ('resolved', AppStrings.statusResolved),
   ];
 
   int _count(String status) => status == StatusFilterChips.all

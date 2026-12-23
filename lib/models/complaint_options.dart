@@ -1,6 +1,8 @@
 /// Pilihan nilai tetap untuk pengaduan, dipakai oleh form dan filter.
 library;
 
+import '../constants/app_strings.dart';
+
 const List<String> complaintCategories = [
   'PBB-P2',
   'BPHTB',
@@ -20,9 +22,9 @@ const List<String> complaintStatuses = [
 
 /// Label tampilan untuk nilai prioritas dari data.
 String complaintPriorityLabel(String priority) => switch (priority) {
-  'low' => 'Rendah',
-  'medium' => 'Sedang',
-  'high' => 'Tinggi',
+  'low' => AppStrings.priorityLow,
+  'medium' => AppStrings.priorityMedium,
+  'high' => AppStrings.priorityHigh,
   _ => priority,
 };
 

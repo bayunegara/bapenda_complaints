@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_strings.dart';
 import 'color_badge.dart';
 
 /// Label tampilan untuk nilai status dari data.
 String complaintStatusLabel(String status) => switch (status) {
-  'open' => 'Baru',
-  'in_progress' => 'Diproses',
-  'resolved' => 'Selesai',
-  'rejected' => 'Ditolak',
+  'open' => AppStrings.statusOpen,
+  'in_progress' => AppStrings.statusInProgress,
+  'resolved' => AppStrings.statusResolved,
+  'rejected' => AppStrings.statusRejected,
   _ => status,
 };
 

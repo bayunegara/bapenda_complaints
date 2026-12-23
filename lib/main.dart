@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'constants/app_strings.dart';
 import 'pages/complaint_list_page.dart';
 
 void main() {
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Pengaduan Bapenda Badung',
+      title: AppStrings.appTitle,
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.teal)),
       home: const ComplaintListPage(),
     );
